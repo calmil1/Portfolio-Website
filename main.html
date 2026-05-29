@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calvin Milley | Portfolio & Blog</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<header>
+    <h1>Calvin Milley</h1>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#blog">Blog</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- Home Section -->
+<section id="home" class="page active">
+    <div class="section-header">
+        <h2>Welcome</h2>
+    </div>
+    <p>
+        Hi, I’m Calvin Milley. I’m someone who loves diving into projects, figuring out how things work, and tackling challenges head-on...
+    </p>
+    <a href="#projects" class="btn">See My Projects</a>
+</section>
+
+<!-- About Section -->
+<section id="about" class="page">
+
+    <div class="section-header">
+        <h2>About</h2>
+    </div>
+
+    <div class="about-container">
+
+        <img src="images/frog.jpg" alt="Portrait" class="about-image">
+
+        <div class="about-text">
+
+            <p>
+                Hi, I'm Calvin Milley, a Physics graduate from the University of Massachusetts Amherst (B.Sc.). 
+                My interests sit at the intersection of physics, engineering, and computational problem solving, 
+                with a strong focus on building practical systems that bridge theory and implementation.
+            </p>
+
+            <p>
+                I enjoy working on projects that involve modeling physical phenomena, 
+                designing hardware and embedded systems, and developing software tools to solve technical problems. 
+                I'm especially drawn to problems where I can move from first principles to a working implementation.
+            </p>
+
+            <p>
+                This portfolio serves as a structured record of my personal projects and experiments, 
+                documenting both completed work and ongoing exploration as I continue to develop as a physicist.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Projects Section -->
+<section id="projects" class="page">
+    <div class="section-header">
+        <h2>Projects</h2>
+    </div>
+    <div class="timeline">
+        <div class="timeline-item">
+            <div class="timeline-date">Nov 4, 2025</div>
+            <div class="timeline-content">
+                <h3>FPGA Oscilloscope</h3>
+                <p>FPGA Oscilloscope Description</p>
+                <a href="projects/FPGA.html" class="btn">View Project</a>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-date">May 4, 2025</div>
+            <div class="timeline-content">
+                <h3>C++ Atom Visualizer</h3>
+                <p>Project 2 Description</p>
+                <a href="projects/AtomVisualizer.html" class="btn">View Project</a>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-date">Jan 4, 2025</div>
+            <div class="timeline-content">
+                <h3>Muon Detector</h3>
+                <p>The Muon Detector... (just a desc.)</p>
+                <a href="projects/MuonDetector.html" class="btn">View Project</a>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-date">Jan 4, 2025</div>
+            <div class="timeline-content">
+                <h3>Project 4</h3>
+                <p>Project 4 Description</p>
+                <a href="projects/project-4.html" class="btn">View Project</a>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-date">Jan 4, 2025</div>
+            <div class="timeline-content">
+                <h3>Project 5</h3>
+                <p>Project 5 Description</p>
+                <a href="projects/project-5.html" class="btn">View Project</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Blog Section -->
+<section id="blog" class="page">
+    <div class="section-header">
+        <h2>Blog</h2>
+    </div>
+
+    <div class="blog-list"></div>
+</section>
+
+<!-- Blog Modal -->
+<div id="blogModal" class="blog-modal">
+    <div class="blog-modal-content">
+        <span class="blog-modal-close">&times;</span>
+        <div id="blogModalText"></div>
+    </div>
+</div>
+
+<!-- Contact Section -->
+<section id="contact" class="page">
+
+    <div class="section-header">
+        <h2>Contact</h2>
+    </div>
+
+    <div class="contact-wrapper">
+
+        <div class="contact-card">
+
+            <h3>Get in Touch</h3>
+
+            <p>
+                Feel free to reach out regarding opportunities in applied physics, particle physics, computational modeling, 
+                or hardware-software systems. I'm always open to research, engineering, or academic collaborations.
+            </p>
+
+            <div class="contact-links">
+
+                <button class="btn copy-btn" data-email="calvin.milley@gmail.com">
+                    Copy Personal Email
+                </button>
+
+                <button class="btn copy-btn" data-email="ccmilley@umass.edu">
+                    Copy School Email
+                </button>
+
+                <a href="https://github.com/YOUR_GITHUB" target="_blank" class="btn">
+                    GitHub
+                </a>
+
+                <a href="https://www.linkedin.com/in/YOUR_LINKEDIN" target="_blank" class="btn">
+                    LinkedIn
+                </a>
+
+            </div>
+
+            <p id="copyMessage" style="margin-top: 1rem; font-weight: 500;"></p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+    // Navigation
+    const pages = document.querySelectorAll('.page');
+    const anchors = document.querySelectorAll('a[href^="#"]');
+
+    function showSection(id) {
+        pages.forEach(page => page.classList.remove('active'));
+        const target = document.getElementById(id);
+        if (target) target.classList.add('active');
+    }
+
+    if (window.location.hash) {
+        showSection(window.location.hash.substring(1));
+    } else {
+        showSection('home');
+    }
+
+    anchors.forEach(anchor => {
+        anchor.addEventListener('click', e => {
+            e.preventDefault();
+            const targetId = anchor.getAttribute('href').substring(1);
+            showSection(targetId);
+            history.pushState(null, '', '#' + targetId);
+        });
+    });
+
+    // COPY EMAIL FUNCTIONALITY (NEW)
+    document.querySelectorAll(".copy-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+            const email = btn.getAttribute("data-email");
+
+            try {
+                await navigator.clipboard.writeText(email);
+
+                const msg = document.getElementById("copyMessage");
+                msg.textContent = "Email copied to clipboard ✔";
+
+                setTimeout(() => {
+                    msg.textContent = "";
+                }, 2000);
+
+            } catch (err) {
+                alert("Copy failed. Please copy manually: " + email);
+            }
+        });
+    });
+
+    // Modal
+    const modal = document.getElementById('blogModal');
+    const modalText = document.getElementById('blogModalText');
+    const modalClose = document.querySelector('.blog-modal-close');
+
+    function attachBlogListeners() {
+        document.querySelectorAll('.blog-modal-btn').forEach(btn => {
+            btn.addEventListener('click', async () => {
+
+                const filePath = btn.getAttribute('data-blog');
+
+                try {
+                    const response = await fetch(filePath);
+                    if (!response.ok) throw new Error("File not found");
+
+                    const html = await response.text();
+                    modalText.innerHTML = html;
+
+                } catch (err) {
+                    modalText.innerHTML = '<p>Blog content could not be loaded.</p>';
+                }
+
+                modal.style.display = 'block';
+                setTimeout(() => modal.classList.add('show'), 10);
+            });
+        });
+    }
+
+    function loadBlogs() {
+        fetch('blogs/index.json')
+            .then(res => res.json())
+            .then(blogs => {
+                const container = document.querySelector('.blog-list');
+
+                container.innerHTML = blogs.map(blog => `
+                    <div class="blog-post">
+
+                        <h2 style="font-size:1.8rem; margin-bottom:0.5rem;">
+                            ${blog.title}
+                        </h2>
+
+                        <p style="margin-bottom:1rem; color:#444; max-width:600px;">
+                            ${blog.desc}
+                        </p>
+
+                        <a class="btn blog-modal-btn" data-blog="${blog.file}">
+                            Read Full Blog
+                        </a>
+                    </div>
+                `).join('');
+
+                attachBlogListeners();
+            })
+            .catch(err => console.error("Failed to load blogs:", err));
+    }
+
+    loadBlogs();
+
+    function closeModal() {
+        modal.classList.remove('show');
+        setTimeout(() => {
+            modal.style.display = 'none';
+            modalText.innerHTML = '';
+        }, 300);
+    }
+
+    modalClose.addEventListener('click', closeModal);
+
+    window.addEventListener('click', e => {
+        if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && modal.classList.contains('show')) {
+            closeModal();
+        }
+    });
+</script>
+
+</body>
+</html>
