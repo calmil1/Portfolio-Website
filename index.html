@@ -6,9 +6,10 @@
     <title>Calvin Milley | Portfolio & Blog</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
-<!-- Navbar -->
+<!-- navbar -->
 <header>
     <h1>Calvin Milley</h1>
     <nav>
@@ -20,7 +21,7 @@
     </nav>
 </header>
 
-<!-- Home Section -->
+<!-- home section -->
 <section id="home" class="page active">
     <div class="section-header">
         <h2>Welcome</h2>
@@ -31,7 +32,7 @@
     <a href="#projects" class="btn">See My Projects</a>
 </section>
 
-<!-- About Section -->
+<!-- about section -->
 <section id="about" class="page">
 
     <div class="section-header">
@@ -67,12 +68,15 @@
 
 </section>
 
-<!-- Projects Section -->
+<!-- projects section -->
 <section id="projects" class="page">
+
     <div class="section-header">
         <h2>Projects</h2>
     </div>
+
     <div class="timeline">
+
         <div class="timeline-item">
             <div class="timeline-date">Nov 4, 2025</div>
             <div class="timeline-content">
@@ -81,6 +85,7 @@
                 <a href="projects/FPGA.html" class="btn">View Project</a>
             </div>
         </div>
+
         <div class="timeline-item">
             <div class="timeline-date">May 4, 2025</div>
             <div class="timeline-content">
@@ -89,6 +94,7 @@
                 <a href="projects/AtomVisualizer.html" class="btn">View Project</a>
             </div>
         </div>
+
         <div class="timeline-item">
             <div class="timeline-date">Jan 4, 2025</div>
             <div class="timeline-content">
@@ -97,6 +103,7 @@
                 <a href="projects/MuonDetector.html" class="btn">View Project</a>
             </div>
         </div>
+
         <div class="timeline-item">
             <div class="timeline-date">Jan 4, 2025</div>
             <div class="timeline-content">
@@ -105,6 +112,7 @@
                 <a href="projects/project-4.html" class="btn">View Project</a>
             </div>
         </div>
+
         <div class="timeline-item">
             <div class="timeline-date">Jan 4, 2025</div>
             <div class="timeline-content">
@@ -113,10 +121,12 @@
                 <a href="projects/project-5.html" class="btn">View Project</a>
             </div>
         </div>
+
     </div>
+
 </section>
 
-<!-- Blog Section -->
+<!-- blog section -->
 <section id="blog" class="page">
     <div class="section-header">
         <h2>Blog</h2>
@@ -125,7 +135,7 @@
     <div class="blog-list"></div>
 </section>
 
-<!-- Blog Modal -->
+<!-- blog modal -->
 <div id="blogModal" class="blog-modal">
     <div class="blog-modal-content">
         <span class="blog-modal-close">&times;</span>
@@ -133,7 +143,7 @@
     </div>
 </div>
 
-<!-- Contact Section -->
+<!-- contact section -->
 <section id="contact" class="page">
 
     <div class="section-header">
@@ -180,7 +190,7 @@
 </section>
 
 <script>
-    // Navigation
+    // navigation
     const pages = document.querySelectorAll('.page');
     const anchors = document.querySelectorAll('a[href^="#"]');
 
@@ -205,7 +215,7 @@
         });
     });
 
-    // COPY EMAIL FUNCTIONALITY (NEW)
+    // copy email functionality
     document.querySelectorAll(".copy-btn").forEach(btn => {
         btn.addEventListener("click", async () => {
             const email = btn.getAttribute("data-email");
@@ -226,7 +236,7 @@
         });
     });
 
-    // Modal
+    // blog modal
     const modal = document.getElementById('blogModal');
     const modalText = document.getElementById('blogModalText');
     const modalClose = document.querySelector('.blog-modal-close');
